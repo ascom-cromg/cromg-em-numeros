@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f6f4">
+  <meta name="description" content="Edite os indicadores mensais do CRO-MG e exporte as artes em PNG.">
+  <title>CRO-MG em Números · Estúdio de divulgação</title>
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Ir para o painel</a>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <div class="identity">
+        <span class="identity-mark" data-icon="brand" aria-hidden="true"></span>
+        <span class="identity-name">Estúdio de divulgação</span>
+      </div>
+      <div class="save-state" id="save-state" role="status">
+        <span data-icon="checkCircle" aria-hidden="true"></span>
+        <span id="save-message">Edições salvas neste navegador</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell" id="workspace">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title">CRO-MG <span>em Números</span></h1>
+        <p>Preencha os dados do mês e baixe as artes para divulgação.</p>
+      </div>
+      <div class="period-controls">
+        <label class="period-choice" for="edition-select">
+          <span data-icon="calendar" aria-hidden="true"></span>
+          <span class="period-choice-body">
+            <span class="period-kicker">Edição</span>
+            <select id="edition-select"></select>
+          </span>
+          <span class="period-chevron" data-icon="chevronDown" aria-hidden="true"></span>
+        </label>
+        <button type="button" class="button button-outline" id="open-new">
+          <span data-icon="plus" aria-hidden="true"></span>
+          Nova edição
+        </button>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <section class="panel editor" id="editor-panel" aria-labelledby="editor-title">
+        <header class="panel-heading editor-heading">
+          <div>
+            <h2 id="editor-title">Dados da edição</h2>
+            <p id="progress-label"></p>
+          </div>
+          <div class="progress-meter" id="progress-meter" role="progressbar"
+               aria-label="Indicadores preenchidos" aria-valuemin="0"></div>
+          <a class="mobile-shortcut" href="#preview-panel">Ver prévia</a>
+        </header>
+        <div class="section-list" id="section-list"></div>
+        <div class="editor-note" id="editor-note" hidden>
+          <span data-icon="info" aria-hidden="true"></span>
+          <span>Indicadores em branco aparecem como traço na arte.</span>
+        </div>
+      </section>
+
+      <section class="panel preview" id="preview-panel" aria-labelledby="preview-title">
+        <header class="panel-heading preview-heading">
+          <div class="preview-title">
+            <h2 id="preview-title">Prévia da arte</h2>
+            <p id="dimensions"></p>
+          </div>
+          <a class="mobile-shortcut" href="#editor-panel">Editar dados</a>
+          <div class="toolbar">
+            <div class="format-group" id="format-group" role="group" aria-label="Proporção das artes"></div>
+            <div class="download-container" id="download-container">
+              <button type="button" class="button button-primary" id="download-button"
+                      aria-expanded="false" aria-controls="download-options">
+                <span data-icon="download" aria-hidden="true"></span>
+                Baixar
+                <span class="download-chevron" data-icon="chevronDown" aria-hidden="true"></span>
+              </button>
+              <div class="download-options" id="download-options" hidden>
+                <button type="button" data-export="card">
+                  <span data-icon="image" aria-hidden="true"></span>
+                  <span>Este card em PNG<small id="download-card-name"></small></span>
+                </button>
+                <button type="button" data-export="carousel">
+                  <span data-icon="layers" aria-hidden="true"></span>
+                  <span>Carrossel neste formato<small id="download-carousel-info"></small></span>
+                </button>
+                <button type="button" data-export="all">
+                  <span data-icon="archive" aria-hidden="true"></span>
+                  <span>Carrossel nos 3 formatos<small>21 imagens em um ZIP</small></span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </header>
+        <div class="stage" id="stage">
+          <button type="button" class="round-button stage-prev" id="stage-prev" aria-label="Card anterior" title="Card anterior">
+            <span data-icon="chevronLeft" aria-hidden="true"></span>
+          </button>
+          <div class="art-frame" id="art-frame">
+            <canvas id="art" role="img" aria-label="Arte da edição"></canvas>
+          </div>
+          <button type="button" class="round-button stage-next" id="stage-next" aria-label="Próximo card" title="Próximo card">
+            <span data-icon="chevronRight" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="gallery">
+          <div class="gallery-heading">
+            <h3>Cards da edição</h3>
+            <span class="gallery-count" id="gallery-count" aria-live="polite"></span>
+          </div>
+          <div class="thumbnails" id="thumbnails" role="group" aria-label="Cards da edição"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="new-dialog" aria-labelledby="new-title">
+    <div class="dialog-header">
+      <div>
+        <h2 id="new-title">Nova edição</h2>
+        <p>Escolha o mês e o ano de referência.</p>
+      </div>
+      <button type="button" class="round-button" id="close-new" aria-label="Fechar">
+        <span data-icon="close" aria-hidden="true"></span>
+      </button>
+    </div>
+    <form id="new-form">
+      <div class="dialog-fields">
+        <div class="dialog-field">
+          <label for="new-month">Mês</label>
+          <select id="new-month" required></select>
+        </div>
+        <div class="dialog-field">
+          <label for="new-year">Ano</label>
+          <input id="new-year" type="number" step="1" min="2000" max="2099" required>
+        </div>
+      </div>
+      <p class="dialog-feedback" id="new-feedback"></p>
+      <div class="dialog-actions">
+        <button class="button button-outline" type="button" id="cancel-new">Cancelar</button>
+        <button class="button button-primary" type="submit" id="create-edition">Criar edição</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="notice" class="notice" role="status" hidden></div>
+</body>
+</html>
