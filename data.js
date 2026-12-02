@@ -90,6 +90,8 @@ export const cards = [
     groups: [{ fields: [
       indicator('judicialProceedings', 'Expedientes judiciais'),
       indicator('salaryFloorNotices', 'Notificações de piso salarial'),
+      indicator('legalOpinions', 'Pareceres'),
+      indicator('noticesAndOfficialLetters', 'Notificações/ofícios'),
     ] }],
   },
   { id: 'encerramento', name: 'Encerramento', icon: 'quote' },
