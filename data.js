@@ -85,6 +85,13 @@ export const cards = [
       ] },
     ],
   },
+  {
+    id: 'juridico', name: 'Jurídico', icon: 'scale',
+    groups: [{ fields: [
+      indicator('judicialProceedings', 'Expedientes judiciais'),
+      indicator('salaryFloorNotices', 'Notificações de piso salarial'),
+    ] }],
+  },
   { id: 'encerramento', name: 'Encerramento', icon: 'quote' },
 ];
 
