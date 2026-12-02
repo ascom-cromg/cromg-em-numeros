@@ -492,7 +492,12 @@ function educacao(ctx, edition, format, x, y, w, h) {
   }
 }
 
-const metricArt = { fiscalizacao, registro, atendimento, 'etica-ouvidoria': etica, educacao };
+function juridico(ctx, edition, format, x, y, w, h) {
+  grid(ctx, edition, ['judicialProceedings', 'salaryFloorNotices'], x, y, w, h,
+    format === '916' ? 1 : 2, { hero: 0 });
+}
+
+const metricArt = { juridico, fiscalizacao, registro, atendimento, 'etica-ouvidoria': etica, educacao };
 
 export function drawArtwork(canvas, format, cardIndex, edition, period, scale = 1) {
   const layout = layouts[format.key];
