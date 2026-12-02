@@ -397,6 +397,7 @@ function renderSelection() {
   byId('gallery-count').textContent = (activeIndex + 1) + ' de ' + cards.length + ' · ' + cards[activeIndex].name;
   byId('dimensions').textContent = format.width + ' × ' + format.height + ' px · ' + format.use;
   byId('download-card-name').textContent = cards[activeIndex].name + ' · ' + format.label;
+  byId('download-all-info').textContent = (cards.length * FORMATS.length) + ' imagens em um ZIP';
   byId('download-carousel-info').textContent = cards.length + ' imagens em ZIP · ' + format.label;
 }
 
@@ -414,7 +415,7 @@ function selectCard(index) {
 }
 
 function createGallery() {
-  const names = ['Capa', 'Fiscalização', 'Registro', 'Atendimento', 'Ética e ouvidoria', 'Educação', 'Encerramento'];
+  const names = ['Capa', 'Fiscalização', 'Registro', 'Atendimento', 'Ética e ouvidoria', 'Educação', 'Jurídico', 'Encerramento'];
   cards.forEach((card, index) => {
     const button = element('button', 'thumb');
     button.type = 'button';
