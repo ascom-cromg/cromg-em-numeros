@@ -77,11 +77,11 @@ export const cards = [
     groups: [
       { label: 'Programa de Educação Permanente (PEP)', mode: 'pepMode', fields: [
         indicator('pep', 'Edições do PEP', 'count', { singular: 'Edição do PEP' }),
-        indicator('pepCertified', 'Participantes certificados pelo PEP'),
+        indicator('pepCertified', 'Participantes inscritos no PEP'),
       ] },
       { label: 'CUIDA', mode: 'cuidaMode', fields: [
         indicator('cuida', 'Edições do CUIDA', 'count', { singular: 'Edição do CUIDA' }),
-        indicator('cuidaCertified', 'Participantes certificados pelo CUIDA'),
+        indicator('cuidaCertified', 'Participantes inscritos no CUIDA'),
       ] },
     ],
   },
